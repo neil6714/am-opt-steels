@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or analytical framework, please cite it alongside both primary datasets."
+title: "am-opt-steels: Uncertainty-Aware Process-Composition Optimization Framework for Laser Additive Manufacturing of Specialty Steels"
+type: software
+authors:
+  - name: "am-opt-steels contributors"
+repository-code: "https://github.com/neil6714/am-opt-steels"
+license: MIT
+references:
+  - type: dataset
+    title: "LPBF Relative Density Dataset (Barrionuevo et al., 2025)"
+    doi: "10.7910/DVN/VPBQK8"
+  - type: dataset
+    title: "Process Parameters and Properties LPBF v1.1 (Dovgyy et al.)"
+    doi: "10.5281/zenodo.6514897"

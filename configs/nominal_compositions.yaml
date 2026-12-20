@@ -1,0 +1,171 @@
+# Nominal alloy compositions (wt.%, summing strictly to 100.00 wt.%)
+# Standard engineering alloys: mid-range ASTM/ISO/ASM literature specifications.
+# Stoichiometric HEAs & BMGs (from Dovgyy et al. v1.1): wt.% converted from exact nominal molar formula.
+
+alloys:
+  316L:
+    basis: "nominal_wt_pct"
+    reference: "ASTM A240 / ASM Handbook Vol. 1 (mid-range stainless steel 316L)"
+    alloy_class: "Fe-based austenitic steel"
+    composition_wt_pct:
+      Fe: 65.50
+      Cr: 17.00
+      Ni: 12.00
+      Mo: 2.50
+      Mn: 1.50
+      Si: 0.75
+      C: 0.02
+      N: 0.08
+      P: 0.03
+      S: 0.02
+      Cu: 0.60
+
+  18Ni300:
+    basis: "nominal_wt_pct"
+    reference: "ASTM A538 / EOS MS1 (1.2709) maraging steel nominal composition"
+    alloy_class: "Fe-based maraging steel"
+    composition_wt_pct:
+      Fe: 67.35
+      Ni: 18.50
+      Co: 8.75
+      Mo: 4.80
+      Ti: 0.60
+
+  IN718:
+    basis: "nominal_wt_pct"
+    reference: "AMS 5662 / ASTM B637 Inconel 718 nominal composition"
+    alloy_class: "Ni-based superalloy"
+    composition_wt_pct:
+      Ni: 52.50
+      Fe: 18.50
+      Cr: 19.00
+      Nb: 5.10
+      Mo: 3.05
+      Ti: 0.90
+      Al: 0.50
+      Co: 0.45
+
+  IN625:
+    basis: "nominal_wt_pct"
+    reference: "ASTM B443 / AMS 5666 Inconel 625 nominal composition"
+    alloy_class: "Ni-based superalloy"
+    composition_wt_pct:
+      Ni: 61.00
+      Cr: 21.50
+      Mo: 9.00
+      Nb: 3.65
+      Fe: 3.50
+      Co: 0.50
+      Mn: 0.25
+      Si: 0.25
+      Ti: 0.20
+      Al: 0.15
+
+  Hastelloy X:
+    basis: "nominal_wt_pct"
+    reference: "AMS 5536 / Haynes International Hastelloy X nominal composition"
+    alloy_class: "Ni-based superalloy"
+    composition_wt_pct:
+      Ni: 47.40
+      Cr: 22.00
+      Fe: 18.50
+      Mo: 9.00
+      Co: 1.50
+      W: 0.60
+      Mn: 0.50
+      Si: 0.50
+
+  Ti6Al4V:
+    basis: "nominal_wt_pct"
+    reference: "ASTM F1472 / F2924 Ti-6Al-4V nominal composition"
+    alloy_class: "Ti-based alloy"
+    composition_wt_pct:
+      Ti: 90.00
+      Al: 6.00
+      V: 4.00
+
+  AlSi10Mg:
+    basis: "nominal_wt_pct"
+    reference: "EN AC-43000 / EOS AlSi10Mg nominal composition"
+    alloy_class: "Al-based alloy"
+    composition_wt_pct:
+      Al: 88.95
+      Si: 10.00
+      Mg: 0.35
+      Fe: 0.55
+      Mn: 0.15
+
+  CuCrZr:
+    basis: "nominal_wt_pct"
+    reference: "UNS C18150 / EN CW106C CuCr1Zr nominal composition"
+    alloy_class: "Cu-based alloy"
+    composition_wt_pct:
+      Cu: 99.10
+      Cr: 0.78
+      Zr: 0.12
+
+  CoCrFeNiMn:
+    basis: "formula_at_ratio"
+    reference: "Cantor alloy equiatomic nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Co1Cr1Fe1Ni1Mn1"
+
+  CoCrFeNi:
+    basis: "formula_at_ratio"
+    reference: "Equiatomic CoCrFeNi HEA nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Co1Cr1Fe1Ni1"
+
+  AlCoCrFeNi:
+    basis: "formula_at_ratio"
+    reference: "Equiatomic AlCoCrFeNi HEA nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Al1Co1Cr1Fe1Ni1"
+
+  Al0.3CoCrFeNi:
+    basis: "formula_at_ratio"
+    reference: "Al0.3CoCrFeNi HEA nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Al0.3Co1Cr1Fe1Ni1"
+
+  Al0.5FeCoCrNi:
+    basis: "formula_at_ratio"
+    reference: "Al0.5FeCoCrNi HEA nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Al0.5Fe1Co1Cr1Ni1"
+
+  Al0.5Cr0.9FeNi2.5V0.2:
+    basis: "formula_at_ratio"
+    reference: "Al0.5Cr0.9FeNi2.5V0.2 HEA nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Al0.5Cr0.9Fe1Ni2.5V0.2"
+
+  Co1.5CrFeNi1.5Ti0.5Mo0.1:
+    basis: "formula_at_ratio"
+    reference: "Co1.5CrFeNi1.5Ti0.5Mo0.1 HEA nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Co1.5Cr1Fe1Ni1.5Ti0.5Mo0.1"
+
+  Ni6Cr4WFe9Ti:
+    basis: "formula_at_ratio"
+    reference: "Ni6Cr4WFe9Ti nominal stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "HEA"
+    formula: "Ni6Cr4W1Fe9Ti1"
+
+  Zr52.5Cu17.9Ni14.6Al10Ti5:
+    basis: "formula_at_ratio"
+    reference: "Vitreloy 105 BMG nominal at.% stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "BMG"
+    formula: "Zr52.5Cu17.9Ni14.6Al10Ti5"
+
+  Pd43Ni10Cu27P20:
+    basis: "formula_at_ratio"
+    reference: "Pd43Ni10Cu27P20 BMG nominal at.% stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "BMG"
+    formula: "Pd43Ni10Cu27P20"
+
+  Fe54.35Cr18.47Mn2.05Mo13.93W5.77B3.22C0.90Si1.32:
+    basis: "formula_at_ratio"
+    reference: "Fe-based BMG nominal at.% stoichiometry (Dovgyy et al. v1.1)"
+    alloy_class: "BMG"
+    formula: "Fe54.35Cr18.47Mn2.05Mo13.93W5.77B3.22C0.90Si1.32"

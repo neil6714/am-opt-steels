@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/am-opt-steels
+plugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0
+collecting ... collected 6 items
+
+tests/test_pipeline.py::test_mass_and_atomic_fraction_conservation PASSED [ 16%]
+tests/test_pipeline.py::test_curated_physical_bounds PASSED              [ 33%]
+tests/test_pipeline.py::test_zero_cv_group_leakage PASSED                [ 50%]
+tests/test_pipeline.py::test_seed_determinism PASSED                     [ 66%]
+tests/test_pipeline.py::test_pof_bounds_and_monotonicity PASSED          [ 83%]
+tests/test_pipeline.py::test_outputs_non_empty PASSED                    [100%]
+
+============================== 6 passed in 5.21s ===============================

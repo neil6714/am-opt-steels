@@ -1,0 +1,1318 @@
+{
+  "generated_utc": "2026-12-20T14:06:10.006662+00:00",
+  "workbooks": {
+    "barrionuevo_2025": {
+      "file": "data/raw/dataset.xlsx",
+      "filename": "dataset.xlsx",
+      "size_bytes": 221891,
+      "sha256": "de80f4a0acdbf3c88ec1d2092145c1430df7370a716fe2df9f85cb4cf71ba32d",
+      "sheets": [
+        "data",
+        "Cluster 1",
+        "Cluster 2",
+        "Cluster 3",
+        "Cluster 4",
+        "resumen"
+      ],
+      "sheet_dimensions": {
+        "data": {
+          "max_row": 1580,
+          "max_col": 15
+        },
+        "Cluster 1": {
+          "max_row": 506,
+          "max_col": 12
+        },
+        "Cluster 2": {
+          "max_row": 372,
+          "max_col": 12
+        },
+        "Cluster 3": {
+          "max_row": 297,
+          "max_col": 12
+        },
+        "Cluster 4": {
+          "max_row": 408,
+          "max_col": 12
+        },
+        "resumen": {
+          "max_row": 11,
+          "max_col": 11
+        }
+      },
+      "primary_sheet": "data",
+      "n_rows": 1579,
+      "n_cols": 15,
+      "columns": [
+        "No.",
+        "Material",
+        "Density Measurement Method",
+        "Atmosphere",
+        "Printed Geom.",
+        "Laser Power (W)",
+        "Scan Speed (mm/s)",
+        "Hatch space (mm)",
+        "Layer thickness (mm)",
+        "Spot size (mm)",
+        "Geometric Factor",
+        "D50 \u03bcm",
+        "RD (%)",
+        "Printer Model",
+        "DOI"
+      ],
+      "column_audit": {
+        "No.": {
+          "dtype": "int64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 1579,
+          "min": 1.0,
+          "median": 790.0,
+          "max": 1579.0
+        },
+        "Material": {
+          "dtype": "object",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1579,
+          "n_unique": 6,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Density Measurement Method": {
+          "dtype": "object",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1579,
+          "n_unique": 3,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Atmosphere": {
+          "dtype": "object",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1579,
+          "n_unique": 3,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Printed Geom.": {
+          "dtype": "object",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1579,
+          "n_unique": 5,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Laser Power (W)": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 82,
+          "min": 30.0,
+          "median": 200.0,
+          "max": 950.0
+        },
+        "Scan Speed (mm/s)": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 170,
+          "min": 18.76,
+          "median": 800.0,
+          "max": 10000.0
+        },
+        "Hatch space (mm)": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 106,
+          "min": 0.018,
+          "median": 0.1,
+          "max": 0.8
+        },
+        "Layer thickness (mm)": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 21,
+          "min": 0.02,
+          "median": 0.03,
+          "max": 0.46
+        },
+        "Spot size (mm)": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 22,
+          "min": 0.025,
+          "median": 0.08,
+          "max": 0.4
+        },
+        "Geometric Factor": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 85,
+          "min": 0.9996030030769231,
+          "median": 24.9999872,
+          "max": 89.99468307692308
+        },
+        "D50 \u03bcm": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 61,
+          "min": 14.63,
+          "median": 31.06041,
+          "max": 68.0
+        },
+        "RD (%)": {
+          "dtype": "float64",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 1579,
+          "n_non_numeric_strings": 0,
+          "n_unique": 1054,
+          "min": 34.83920000000001,
+          "median": 98.21,
+          "max": 100.0
+        },
+        "Printer Model": {
+          "dtype": "object",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1579,
+          "n_unique": 51,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "DOI": {
+          "dtype": "object",
+          "n_total": 1579,
+          "n_non_null": 1579,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1579,
+          "n_unique": 86,
+          "min": null,
+          "median": null,
+          "max": null
+        }
+      },
+      "material_counts": {
+        "316L": 358,
+        "AlSi10Mg": 353,
+        "18Ni300": 292,
+        "IN718": 241,
+        "Ti6Al4V": 197,
+        "CuCrZr": 138
+      },
+      "n_unique_doi": 85
+    },
+    "dovgyy_2022": {
+      "file": "data/raw/Process_Parameters_and_Properties_LPBF_v1.1.xlsx",
+      "filename": "Process_Parameters_and_Properties_LPBF_v1.1.xlsx",
+      "size_bytes": 515213,
+      "sha256": "75ac50ee98ce42dc9ab046cc27dd971b56919a732d221493b77c197005a20d00",
+      "sheets": [
+        "Sheet1"
+      ],
+      "sheet_dimensions": {
+        "Sheet1": {
+          "max_row": 2189,
+          "max_col": 51
+        }
+      },
+      "primary_sheet": "Sheet1",
+      "header_rows": 2,
+      "n_merged_ranges": 39,
+      "merged_ranges_sample": [
+        "D356:D364",
+        "B1:D1",
+        "AG1:AH1",
+        "AS1:AT1",
+        "G1:P1",
+        "D382:D450",
+        "Q1:S1",
+        "D347:D349",
+        "D1743:D1748",
+        "D457:D483",
+        "D1749:D1767",
+        "D1782:D1804",
+        "D365:D367",
+        "T1:V1",
+        "D341:D346",
+        "E1:F1",
+        "D484:D487",
+        "D327:D328",
+        "D613:D639",
+        "D1494:D1525",
+        "D488:D490",
+        "AI1:AR1",
+        "D329:D340",
+        "D588:D592",
+        "AU1:AX1"
+      ],
+      "n_rows": 2187,
+      "n_cols_total": 51,
+      "n_cols_non_empty": 48,
+      "raw_headers": [
+        {
+          "col_idx": 1,
+          "group": "Material",
+          "raw_name": "Material"
+        },
+        {
+          "col_idx": 2,
+          "group": "Paper",
+          "raw_name": "Author's last name"
+        },
+        {
+          "col_idx": 3,
+          "group": "Paper",
+          "raw_name": "Year"
+        },
+        {
+          "col_idx": 4,
+          "group": "Paper",
+          "raw_name": "Link to paper"
+        },
+        {
+          "col_idx": 5,
+          "group": "Printer used",
+          "raw_name": "Manufacturer"
+        },
+        {
+          "col_idx": 6,
+          "group": "Printer used",
+          "raw_name": "Model"
+        },
+        {
+          "col_idx": 7,
+          "group": "Process Parameters",
+          "raw_name": "Laser power (W)"
+        },
+        {
+          "col_idx": 8,
+          "group": "Process Parameters",
+          "raw_name": "Laser speed (mm/s)"
+        },
+        {
+          "col_idx": 9,
+          "group": "Process Parameters",
+          "raw_name": "Layer thickness (um)"
+        },
+        {
+          "col_idx": 10,
+          "group": "Process Parameters",
+          "raw_name": "Hatch spacing (um)"
+        },
+        {
+          "col_idx": 11,
+          "group": "Process Parameters",
+          "raw_name": "Beam size (um)"
+        },
+        {
+          "col_idx": 12,
+          "group": "Process Parameters",
+          "raw_name": "Focus Offset  (mm)"
+        },
+        {
+          "col_idx": 13,
+          "group": "Process Parameters",
+          "raw_name": "Scanning strategy"
+        },
+        {
+          "col_idx": 14,
+          "group": "Process Parameters",
+          "raw_name": "layer rotation (degree)"
+        },
+        {
+          "col_idx": 15,
+          "group": "Process Parameters",
+          "raw_name": "Island/Stripe size (mm)"
+        },
+        {
+          "col_idx": 16,
+          "group": "Process Parameters",
+          "raw_name": "Build plate temperature (\u00b0C)"
+        },
+        {
+          "col_idx": 17,
+          "group": "Energy density",
+          "raw_name": "Linear energy density (J/m)"
+        },
+        {
+          "col_idx": 18,
+          "group": "Energy density",
+          "raw_name": "Area energy density (J/mm2)"
+        },
+        {
+          "col_idx": 19,
+          "group": "Energy density",
+          "raw_name": "Volumetric energy density (J/mm3)"
+        },
+        {
+          "col_idx": 20,
+          "group": "Density measurement",
+          "raw_name": "Density measurement method (e.g. optical microscope, xCT, etc)"
+        },
+        {
+          "col_idx": 21,
+          "group": "Density measurement",
+          "raw_name": "Density/Consolidation (%)"
+        },
+        {
+          "col_idx": 22,
+          "group": "Density measurement",
+          "raw_name": "Error"
+        },
+        {
+          "col_idx": 23,
+          "group": "Heat Treatment",
+          "raw_name": "Treated (HIP/Y/N)"
+        },
+        {
+          "col_idx": 24,
+          "group": "Heat Treatment",
+          "raw_name": "Temperature (\u00b0C)"
+        },
+        {
+          "col_idx": 25,
+          "group": "Heat Treatment",
+          "raw_name": "Time (Hrs)"
+        },
+        {
+          "col_idx": 26,
+          "group": "Heat Treatment",
+          "raw_name": "Pressure (bar)"
+        },
+        {
+          "col_idx": 27,
+          "group": "Heat Treatment",
+          "raw_name": "Cooling"
+        },
+        {
+          "col_idx": 28,
+          "group": "Heat Treatment",
+          "raw_name": "Temperature 2 (\u00b0C)"
+        },
+        {
+          "col_idx": 29,
+          "group": "Heat Treatment",
+          "raw_name": "Time 2 (Hrs)"
+        },
+        {
+          "col_idx": 30,
+          "group": "Heat Treatment",
+          "raw_name": "Temperature 3 (\u00b0C)"
+        },
+        {
+          "col_idx": 31,
+          "group": "Heat Treatment",
+          "raw_name": "Time 3 (Hrs)"
+        },
+        {
+          "col_idx": 32,
+          "group": "Heat Treatment",
+          "raw_name": "Cooling"
+        },
+        {
+          "col_idx": 33,
+          "group": "Hardness",
+          "raw_name": "HARDNESS (HV)"
+        },
+        {
+          "col_idx": 34,
+          "group": "Hardness",
+          "raw_name": "error"
+        },
+        {
+          "col_idx": 35,
+          "group": "Tensile data",
+          "raw_name": "Test Temerature"
+        },
+        {
+          "col_idx": 36,
+          "group": "Tensile data",
+          "raw_name": "Build direction"
+        },
+        {
+          "col_idx": 37,
+          "group": "Tensile data",
+          "raw_name": "Yield strength (MPa)"
+        },
+        {
+          "col_idx": 38,
+          "group": "Tensile data",
+          "raw_name": "Error"
+        },
+        {
+          "col_idx": 39,
+          "group": "Tensile data",
+          "raw_name": "Ultimate tensile strength (MPa)"
+        },
+        {
+          "col_idx": 40,
+          "group": "Tensile data",
+          "raw_name": "Error"
+        },
+        {
+          "col_idx": 41,
+          "group": "Tensile data",
+          "raw_name": "Enlongation (%)"
+        },
+        {
+          "col_idx": 42,
+          "group": "Tensile data",
+          "raw_name": "Error"
+        },
+        {
+          "col_idx": 43,
+          "group": "Tensile data",
+          "raw_name": "Youngs modulus(Gpa)"
+        },
+        {
+          "col_idx": 44,
+          "group": "Tensile data",
+          "raw_name": "error"
+        },
+        {
+          "col_idx": 45,
+          "group": "Creep data",
+          "raw_name": "Creep loading conditions"
+        },
+        {
+          "col_idx": 46,
+          "group": "Creep data",
+          "raw_name": "Creep life"
+        },
+        {
+          "col_idx": 47,
+          "group": "Fatigue data",
+          "raw_name": "Stress/Strain Control"
+        },
+        {
+          "col_idx": 48,
+          "group": "Fatigue data",
+          "raw_name": "Max Stress/Strain"
+        },
+        {
+          "col_idx": 49,
+          "group": "Fatigue data",
+          "raw_name": "R value"
+        },
+        {
+          "col_idx": 50,
+          "group": "Fatigue data",
+          "raw_name": "Fatigue Life"
+        },
+        {
+          "col_idx": 51,
+          "group": "Fatigue data",
+          "raw_name": ""
+        }
+      ],
+      "columns": [
+        "Material :: Material",
+        "Paper :: Author's last name",
+        "Paper :: Year",
+        "Paper :: Link to paper",
+        "Printer used :: Manufacturer",
+        "Printer used :: Model",
+        "Process Parameters :: Laser power (W)",
+        "Process Parameters :: Laser speed (mm/s)",
+        "Process Parameters :: Layer thickness (um)",
+        "Process Parameters :: Hatch spacing (um)",
+        "Process Parameters :: Beam size (um)",
+        "Process Parameters :: Focus Offset  (mm)",
+        "Process Parameters :: Scanning strategy",
+        "Process Parameters :: layer rotation (degree)",
+        "Process Parameters :: Island/Stripe size (mm)",
+        "Process Parameters :: Build plate temperature (\u00b0C)",
+        "Energy density :: Linear energy density (J/m)",
+        "Energy density :: Area energy density (J/mm2)",
+        "Energy density :: Volumetric energy density (J/mm3)",
+        "Density measurement :: Density measurement method (e.g. optical microscope, xCT, etc)",
+        "Density measurement :: Density/Consolidation (%)",
+        "Density measurement :: Error",
+        "Heat Treatment :: Treated (HIP/Y/N)",
+        "Heat Treatment :: Temperature (\u00b0C)",
+        "Heat Treatment :: Time (Hrs)",
+        "Heat Treatment :: Pressure (bar)",
+        "Heat Treatment :: Cooling",
+        "Heat Treatment :: Temperature 2 (\u00b0C)",
+        "Heat Treatment :: Time 2 (Hrs)",
+        "Heat Treatment :: Temperature 3 (\u00b0C)",
+        "Heat Treatment :: Time 3 (Hrs)",
+        "Heat Treatment :: Cooling (2)",
+        "Hardness :: HARDNESS (HV)",
+        "Hardness :: error",
+        "Tensile data :: Test Temerature",
+        "Tensile data :: Build direction",
+        "Tensile data :: Yield strength (MPa)",
+        "Tensile data :: Error",
+        "Tensile data :: Ultimate tensile strength (MPa)",
+        "Tensile data :: Error (2)",
+        "Tensile data :: Enlongation (%)",
+        "Tensile data :: Error (3)",
+        "Tensile data :: Youngs modulus(Gpa)",
+        "Tensile data :: error",
+        "Creep data :: Creep loading conditions",
+        "Creep data :: Creep life",
+        "Fatigue data :: Stress/Strain Control",
+        "Fatigue data :: Max Stress/Strain",
+        "Fatigue data :: R value",
+        "Fatigue data :: Fatigue Life",
+        "Fatigue data :: _EMPTY_51"
+      ],
+      "column_audit": {
+        "Material :: Material": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2187,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 2187,
+          "n_unique": 17,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Paper :: Author's last name": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2187,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 2187,
+          "n_unique": 140,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Paper :: Year": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 2181,
+          "n_missing": 6,
+          "missing_pct": 0.27,
+          "n_numeric_coerced": 2181,
+          "n_non_numeric_strings": 0,
+          "n_unique": 16,
+          "min": 2007.0,
+          "median": 2018.0,
+          "max": 2024.0
+        },
+        "Paper :: Link to paper": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1781,
+          "n_missing": 406,
+          "missing_pct": 18.56,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1781,
+          "n_unique": 268,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Printer used :: Manufacturer": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2084,
+          "n_missing": 103,
+          "missing_pct": 4.71,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 2084,
+          "n_unique": 34,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Printer used :: Model": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1905,
+          "n_missing": 282,
+          "missing_pct": 12.89,
+          "n_numeric_coerced": 32,
+          "n_non_numeric_strings": 1873,
+          "n_unique": 69,
+          "min": 500.0,
+          "median": 500.0,
+          "max": 500.0
+        },
+        "Process Parameters :: Laser power (W)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2101,
+          "n_missing": 86,
+          "missing_pct": 3.93,
+          "n_numeric_coerced": 2096,
+          "n_non_numeric_strings": 5,
+          "n_unique": 104,
+          "min": 20.0,
+          "median": 200.0,
+          "max": 2000.0
+        },
+        "Process Parameters :: Laser speed (mm/s)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2050,
+          "n_missing": 137,
+          "missing_pct": 6.26,
+          "n_numeric_coerced": 2045,
+          "n_non_numeric_strings": 5,
+          "n_unique": 187,
+          "min": 20.0,
+          "median": 800.0,
+          "max": 4500.0
+        },
+        "Process Parameters :: Layer thickness (um)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2040,
+          "n_missing": 147,
+          "missing_pct": 6.72,
+          "n_numeric_coerced": 2036,
+          "n_non_numeric_strings": 4,
+          "n_unique": 15,
+          "min": 20.0,
+          "median": 40.0,
+          "max": 200.0
+        },
+        "Process Parameters :: Hatch spacing (um)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1872,
+          "n_missing": 315,
+          "missing_pct": 14.4,
+          "n_numeric_coerced": 1862,
+          "n_non_numeric_strings": 10,
+          "n_unique": 61,
+          "min": 0.0,
+          "median": 100.0,
+          "max": 800.0
+        },
+        "Process Parameters :: Beam size (um)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1622,
+          "n_missing": 565,
+          "missing_pct": 25.83,
+          "n_numeric_coerced": 1621,
+          "n_non_numeric_strings": 1,
+          "n_unique": 30,
+          "min": 30.0,
+          "median": 100.0,
+          "max": 700.0
+        },
+        "Process Parameters :: Focus Offset  (mm)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 389,
+          "n_missing": 1798,
+          "missing_pct": 82.21,
+          "n_numeric_coerced": 385,
+          "n_non_numeric_strings": 4,
+          "n_unique": 14,
+          "min": -4.0,
+          "median": 0.0,
+          "max": 80.0
+        },
+        "Process Parameters :: Scanning strategy": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1567,
+          "n_missing": 620,
+          "missing_pct": 28.35,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1567,
+          "n_unique": 26,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Process Parameters :: layer rotation (degree)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 1341,
+          "n_missing": 846,
+          "missing_pct": 38.68,
+          "n_numeric_coerced": 1341,
+          "n_non_numeric_strings": 0,
+          "n_unique": 21,
+          "min": 0.0,
+          "median": 67.0,
+          "max": 180.0
+        },
+        "Process Parameters :: Island/Stripe size (mm)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 196,
+          "n_missing": 1991,
+          "missing_pct": 91.04,
+          "n_numeric_coerced": 135,
+          "n_non_numeric_strings": 61,
+          "n_unique": 17,
+          "min": 2.0,
+          "median": 5.0,
+          "max": 8.0
+        },
+        "Process Parameters :: Build plate temperature (\u00b0C)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 663,
+          "n_missing": 1524,
+          "missing_pct": 69.68,
+          "n_numeric_coerced": 659,
+          "n_non_numeric_strings": 4,
+          "n_unique": 14,
+          "min": 25.0,
+          "median": 100.0,
+          "max": 770.0
+        },
+        "Energy density :: Linear energy density (J/m)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 1799,
+          "n_missing": 388,
+          "missing_pct": 17.74,
+          "n_numeric_coerced": 1799,
+          "n_non_numeric_strings": 0,
+          "n_unique": 464,
+          "min": 33.333333333333336,
+          "median": 272.7,
+          "max": 46666.666666666664
+        },
+        "Energy density :: Area energy density (J/mm2)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1291,
+          "n_missing": 896,
+          "missing_pct": 40.97,
+          "n_numeric_coerced": 1191,
+          "n_non_numeric_strings": 100,
+          "n_unique": 452,
+          "min": 0.25,
+          "median": 2.96875,
+          "max": 150.0
+        },
+        "Energy density :: Volumetric energy density (J/mm3)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 2024,
+          "n_missing": 163,
+          "missing_pct": 7.45,
+          "n_numeric_coerced": 1918,
+          "n_non_numeric_strings": 106,
+          "n_unique": 777,
+          "min": 4.6,
+          "median": 68.60817683881064,
+          "max": 7977.207977207978
+        },
+        "Density measurement :: Density measurement method (e.g. optical microscope, xCT, etc)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1102,
+          "n_missing": 1085,
+          "missing_pct": 49.61,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1102,
+          "n_unique": 17,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Density measurement :: Density/Consolidation (%)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1646,
+          "n_missing": 541,
+          "missing_pct": 24.74,
+          "n_numeric_coerced": 1642,
+          "n_non_numeric_strings": 4,
+          "n_unique": 767,
+          "min": 0.0,
+          "median": 98.96967562870553,
+          "max": 100.0
+        },
+        "Density measurement :: Error": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 240,
+          "n_missing": 1947,
+          "missing_pct": 89.03,
+          "n_numeric_coerced": 239,
+          "n_non_numeric_strings": 1,
+          "n_unique": 72,
+          "min": 0.0005,
+          "median": 0.38,
+          "max": 100.0
+        },
+        "Heat Treatment :: Treated (HIP/Y/N)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1323,
+          "n_missing": 864,
+          "missing_pct": 39.51,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 1323,
+          "n_unique": 4,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Heat Treatment :: Temperature (\u00b0C)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 379,
+          "n_missing": 1808,
+          "missing_pct": 82.67,
+          "n_numeric_coerced": 376,
+          "n_non_numeric_strings": 3,
+          "n_unique": 51,
+          "min": 250.0,
+          "median": 900.0,
+          "max": 1250.0
+        },
+        "Heat Treatment :: Time (Hrs)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 373,
+          "n_missing": 1814,
+          "missing_pct": 82.94,
+          "n_numeric_coerced": 370,
+          "n_non_numeric_strings": 3,
+          "n_unique": 20,
+          "min": 0.25,
+          "median": 2.0,
+          "max": 24.0
+        },
+        "Heat Treatment :: Pressure (bar)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 91,
+          "n_missing": 2096,
+          "missing_pct": 95.84,
+          "n_numeric_coerced": 86,
+          "n_non_numeric_strings": 5,
+          "n_unique": 10,
+          "min": 0.0015,
+          "median": 100.0,
+          "max": 1500.0
+        },
+        "Heat Treatment :: Cooling": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 162,
+          "n_missing": 2025,
+          "missing_pct": 92.59,
+          "n_numeric_coerced": 20,
+          "n_non_numeric_strings": 142,
+          "n_unique": 12,
+          "min": 3.0,
+          "median": 40.0,
+          "max": 40.0
+        },
+        "Heat Treatment :: Temperature 2 (\u00b0C)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 148,
+          "n_missing": 2039,
+          "missing_pct": 93.23,
+          "n_numeric_coerced": 148,
+          "n_non_numeric_strings": 0,
+          "n_unique": 16,
+          "min": 160.0,
+          "median": 635.0,
+          "max": 1175.0
+        },
+        "Heat Treatment :: Time 2 (Hrs)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 148,
+          "n_missing": 2039,
+          "missing_pct": 93.23,
+          "n_numeric_coerced": 148,
+          "n_non_numeric_strings": 0,
+          "n_unique": 11,
+          "min": 0.5,
+          "median": 7.0,
+          "max": 28.0
+        },
+        "Heat Treatment :: Temperature 3 (\u00b0C)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 43,
+          "n_missing": 2144,
+          "missing_pct": 98.03,
+          "n_numeric_coerced": 41,
+          "n_non_numeric_strings": 2,
+          "n_unique": 3,
+          "min": 620.0,
+          "median": 620.0,
+          "max": 650.0
+        },
+        "Heat Treatment :: Time 3 (Hrs)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 42,
+          "n_missing": 2145,
+          "missing_pct": 98.08,
+          "n_numeric_coerced": 41,
+          "n_non_numeric_strings": 1,
+          "n_unique": 7,
+          "min": 1.0,
+          "median": 8.0,
+          "max": 80.0
+        },
+        "Heat Treatment :: Cooling (2)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 39,
+          "n_missing": 2148,
+          "missing_pct": 98.22,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 39,
+          "n_unique": 4,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Hardness :: HARDNESS (HV)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 398,
+          "n_missing": 1789,
+          "missing_pct": 81.8,
+          "n_numeric_coerced": 398,
+          "n_non_numeric_strings": 0,
+          "n_unique": 244,
+          "min": 116.0,
+          "median": 290.0,
+          "max": 1275.0
+        },
+        "Hardness :: error": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 282,
+          "n_missing": 1905,
+          "missing_pct": 87.11,
+          "n_numeric_coerced": 282,
+          "n_non_numeric_strings": 0,
+          "n_unique": 51,
+          "min": 1.0,
+          "median": 25.0,
+          "max": 400.0
+        },
+        "Tensile data :: Test Temerature": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 1246,
+          "n_missing": 941,
+          "missing_pct": 43.03,
+          "n_numeric_coerced": 1129,
+          "n_non_numeric_strings": 117,
+          "n_unique": 9,
+          "min": 25.0,
+          "median": 25.0,
+          "max": 850.0
+        },
+        "Tensile data :: Build direction": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 692,
+          "n_missing": 1495,
+          "missing_pct": 68.36,
+          "n_numeric_coerced": 10,
+          "n_non_numeric_strings": 682,
+          "n_unique": 6,
+          "min": 45.0,
+          "median": 45.0,
+          "max": 45.0
+        },
+        "Tensile data :: Yield strength (MPa)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 616,
+          "n_missing": 1571,
+          "missing_pct": 71.83,
+          "n_numeric_coerced": 616,
+          "n_non_numeric_strings": 0,
+          "n_unique": 413,
+          "min": 12.0,
+          "median": 623.0,
+          "max": 1725.0
+        },
+        "Tensile data :: Error": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 334,
+          "n_missing": 1853,
+          "missing_pct": 84.73,
+          "n_numeric_coerced": 334,
+          "n_non_numeric_strings": 0,
+          "n_unique": 63,
+          "min": 1.0,
+          "median": 12.0,
+          "max": 91.0
+        },
+        "Tensile data :: Ultimate tensile strength (MPa)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 669,
+          "n_missing": 1518,
+          "missing_pct": 69.41,
+          "n_numeric_coerced": 669,
+          "n_non_numeric_strings": 0,
+          "n_unique": 482,
+          "min": 14.0,
+          "median": 883.0,
+          "max": 1725.0
+        },
+        "Tensile data :: Error (2)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 336,
+          "n_missing": 1851,
+          "missing_pct": 84.64,
+          "n_numeric_coerced": 336,
+          "n_non_numeric_strings": 0,
+          "n_unique": 68,
+          "min": 0.0,
+          "median": 13.0,
+          "max": 240.0
+        },
+        "Tensile data :: Enlongation (%)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 658,
+          "n_missing": 1529,
+          "missing_pct": 69.91,
+          "n_numeric_coerced": 658,
+          "n_non_numeric_strings": 0,
+          "n_unique": 343,
+          "min": 0.8,
+          "median": 16.0,
+          "max": 100.0
+        },
+        "Tensile data :: Error (3)": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 323,
+          "n_missing": 1864,
+          "missing_pct": 85.23,
+          "n_numeric_coerced": 322,
+          "n_non_numeric_strings": 1,
+          "n_unique": 77,
+          "min": 0.08,
+          "median": 1.2469999999999999,
+          "max": 10.0
+        },
+        "Tensile data :: Youngs modulus(Gpa)": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 164,
+          "n_missing": 2023,
+          "missing_pct": 92.5,
+          "n_numeric_coerced": 164,
+          "n_non_numeric_strings": 0,
+          "n_unique": 85,
+          "min": 0.54,
+          "median": 112.9,
+          "max": 214.0
+        },
+        "Tensile data :: error": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 113,
+          "n_missing": 2074,
+          "missing_pct": 94.83,
+          "n_numeric_coerced": 113,
+          "n_non_numeric_strings": 0,
+          "n_unique": 33,
+          "min": 0.0,
+          "median": 3.1,
+          "max": 30.2
+        },
+        "Creep data :: Creep loading conditions": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 0,
+          "n_missing": 2187,
+          "missing_pct": 100.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 0,
+          "n_unique": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Creep data :: Creep life": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 0,
+          "n_missing": 2187,
+          "missing_pct": 100.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 0,
+          "n_unique": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Fatigue data :: Stress/Strain Control": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 199,
+          "n_missing": 1988,
+          "missing_pct": 90.9,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 199,
+          "n_unique": 2,
+          "min": null,
+          "median": null,
+          "max": null
+        },
+        "Fatigue data :: Max Stress/Strain": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 199,
+          "n_missing": 1988,
+          "missing_pct": 90.9,
+          "n_numeric_coerced": 199,
+          "n_non_numeric_strings": 0,
+          "n_unique": 93,
+          "min": 55.0,
+          "median": 220.0,
+          "max": 699.18
+        },
+        "Fatigue data :: R value": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 194,
+          "n_missing": 1993,
+          "missing_pct": 91.13,
+          "n_numeric_coerced": 194,
+          "n_non_numeric_strings": 0,
+          "n_unique": 3,
+          "min": -1.0,
+          "median": 0.1,
+          "max": 0.1
+        },
+        "Fatigue data :: Fatigue Life": {
+          "dtype": "float64",
+          "n_total": 2187,
+          "n_non_null": 199,
+          "n_missing": 1988,
+          "missing_pct": 90.9,
+          "n_numeric_coerced": 199,
+          "n_non_numeric_strings": 0,
+          "n_unique": 194,
+          "min": 2205.4,
+          "median": 238380.0,
+          "max": 50430000.0
+        },
+        "Fatigue data :: _EMPTY_51": {
+          "dtype": "object",
+          "n_total": 2187,
+          "n_non_null": 0,
+          "n_missing": 2187,
+          "missing_pct": 100.0,
+          "n_numeric_coerced": 0,
+          "n_non_numeric_strings": 0,
+          "n_unique": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
+      },
+      "material_counts": {
+        "TI6Al4V": 697,
+        "IN718": 320,
+        "316L": 317,
+        "AlSi10Mg": 311,
+        "Hastelloy X": 185,
+        "IN625": 157,
+        "CoCrFeNiMn": 84,
+        "Zr_{52.5}Cu_{17.9}Ni_{14.6}Al_{10}Ti_{5}": 48,
+        "CoCrFeNi": 36,
+        "Pd_{43}Ni_{10}Cu_{27}P_{20} ": 12,
+        "AlCoCrFeNi": 8,
+        "Co1.5CrFeNi1.5Ti0.5Mo0.1": 3,
+        "Al0.3CoCrFeNi": 2,
+        " Al0.5Cr0.9FeNi2.5V0.2": 2,
+        "Al0.5FeCoCrNi": 2,
+        "Fe_{54.35}Cr_{18.47}Mn_{2.05}Mo_{13.93}W_{5.77}B_{3.22}C_{0.90}Si_{1.32} ": 2,
+        "Ni6Cr4WFe9Ti": 1
+      },
+      "non_numeric_density_tokens": [
+        "99..63",
+        "99..93",
+        "N/A"
+      ]
+    }
+  }
+}

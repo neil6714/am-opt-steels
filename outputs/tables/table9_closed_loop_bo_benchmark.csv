@@ -1,0 +1,7 @@
+pool,n_pool,true_feasible_pct,oracle_best_feasible,strategy,final_best_feas_median,final_best_feas_iqr,pct_of_oracle_median,final_feas_rate_median_pct
+316L_BuildRate_RD>=99%,358,24.86,7.92,Random,4.68,2.7,59.1,24.3
+316L_BuildRate_RD>=99%,358,24.86,7.92,Unconstrained_qLogEI,7.92,0.0,100.0,27.0
+316L_BuildRate_RD>=99%,358,24.86,7.92,Constrained_BO,7.92,0.0,100.0,39.2
+MultiAlloy_UTS_EL>=10%,603,58.04,1640.0,Random,1378.0,215.5,84.0,55.4
+MultiAlloy_UTS_EL>=10%,603,58.04,1640.0,Unconstrained_qLogEI,1225.0,312.75,74.7,48.6
+MultiAlloy_UTS_EL>=10%,603,58.04,1640.0,Constrained_BO,1350.5,283.5,82.3,48.6

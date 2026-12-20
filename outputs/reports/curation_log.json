@@ -1,0 +1,72 @@
+{
+  "logs": [
+    {
+      "dataset": "barrionuevo_2025",
+      "step": "raw_load",
+      "rows_before": 1579,
+      "rows_after": 1579,
+      "note": "Loaded sheet 'data'"
+    },
+    {
+      "dataset": "barrionuevo_2025",
+      "step": "physical_bounds_filter",
+      "rows_before": 1579,
+      "rows_after": 1579,
+      "rows_dropped": 0,
+      "note": "Require P_W, v_mm_s, h_mm, l_mm > 0 and RD_pct in (0, 100]"
+    },
+    {
+      "dataset": "barrionuevo_2025",
+      "step": "duplicate_audit",
+      "rows_before": 1579,
+      "rows_after": 1579,
+      "rows_dropped": 0,
+      "note": "Exact (alloy, P, v, h, l, RD, study_id) duplicates retained for provenance: 12"
+    },
+    {
+      "dataset": "dovgyy_2022",
+      "step": "raw_load",
+      "rows_before": 2187,
+      "rows_after": 2187,
+      "note": "Loaded sheet 'Sheet1' (2-row header, data_only=True)"
+    },
+    {
+      "dataset": "dovgyy_2022",
+      "step": "ffill_merged_study_links",
+      "rows_before": 2187,
+      "rows_after": 2187,
+      "note": "Forward-filled 403 merged 'Link to paper' cells within identical contiguous author blocks"
+    },
+    {
+      "dataset": "dovgyy_2022",
+      "step": "repair_double_dot_typos",
+      "rows_before": 2187,
+      "rows_after": 2187,
+      "note": "Repaired 3 double-dot decimal typos in 'Density/Consolidation (%)' (e.g., '99..93' -> 99.93)"
+    },
+    {
+      "dataset": "dovgyy_2022",
+      "step": "rd_physical_bounds_to_nan",
+      "rows_before": 2187,
+      "rows_after": 2187,
+      "rows_dropped": 0,
+      "note": "Coerced 1 physically invalid RD_pct entries (<=0 or >100%) to NaN"
+    },
+    {
+      "dataset": "dovgyy_2022",
+      "step": "valid_process_parameters_filter",
+      "rows_before": 2187,
+      "rows_after": 1792,
+      "rows_dropped": 395,
+      "note": "Require non-null, strictly positive (P_W, v_mm_s, h_mm, l_mm)"
+    },
+    {
+      "dataset": "dovgyy_2022",
+      "step": "require_any_target",
+      "rows_before": 1792,
+      "rows_after": 1769,
+      "rows_dropped": 23,
+      "note": "Require at least one non-null property among ['RD_pct', 'hardness_HV', 'YS_MPa', 'UTS_MPa', 'EL_pct', 'E_GPa', 'fatigue_life_cycles']"
+    }
+  ]
+}

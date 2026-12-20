@@ -1,0 +1,68 @@
+project:
+  name: am-opt-steels
+  title: Uncertainty-Aware Process-Composition Optimization Framework for Laser Additive
+    Manufacturing of Specialty Steels
+  seed: 42
+  mpl_backend: Agg
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  density_raw: data/raw/dataset.xlsx
+  mechanical_raw: data/raw/Process_Parameters_and_Properties_LPBF_v1.1.xlsx
+  nominal_compositions: configs/nominal_compositions.yaml
+  density_curated: data/processed/lpbf_density_curated.parquet
+  mechanical_curated: data/processed/lpbf_mechanical_curated.parquet
+  density_featurized: data/processed/featurized_density.parquet
+  mechanical_featurized: data/processed/featurized_mechanical.parquet
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables
+  models_dir: outputs/models
+  reports_dir: outputs/reports
+sources:
+  barrionuevo_2025:
+    doi: 10.7910/DVN/VPBQK8
+    file: dataset.xlsx
+    sheet: data
+  dovgyy_2022:
+    doi: 10.5281/zenodo.6514897
+    file: Process_Parameters_and_Properties_LPBF_v1.1.xlsx
+    sheet: Sheet1
+eda:
+  ved_bin_rel_halfwidth: 0.05
+  ved_min_samples_per_bin: 3
+  iso_ved_rel_tol: 0.05
+  iso_ved_min_delta_rd_pct: 1.0
+validation:
+  n_splits_cv: 5
+  n_splits_group: 5
+  conformal_alpha: 0.05
+surrogates:
+  ridge_alphas:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  rf_n_estimators: 300
+  xgb_n_estimators: 300
+  xgb_max_depth: 5
+  xgb_learning_rate: 0.05
+  gp_max_train_samples: 500
+  gp_training_restarts: 2
+optimization:
+  rd_threshold_pct: 99.0
+  pof_min_threshold: 0.9
+  top_k_recommendations: 10
+  n_seeds_benchmark: 10
+  n_init: 12
+  n_iterations: 25
+  grid_resolution: 50
+  fe_alloys:
+  - 316L
+  - 18Ni300
+plotting:
+  dpi: 300
+  formats:
+  - png
+  - pdf
+  font_family: DejaVu Sans
