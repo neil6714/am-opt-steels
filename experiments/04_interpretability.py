@@ -97,19 +97,19 @@ def plot_fig14_shap_vs_ard(comp_df: pd.DataFrame, out_dir: Path) -> None:
     axes[1].scatter(comp_df["shap_norm_importance"], comp_df["gp_ard_norm_importance"],
                     s=70, color="#009E73", edgecolor="black", linewidth=0.6)
     offsets = {
-        "P_W": (-42, 8),
-        "v_mm_s": (-16, 14),
-        "h_mm": (-48, -4),
-        "l_mm": (10, -2),
-        "dS_mix": (14, 16),
-        "delta_chi": (18, 2),
-        "r_bar": (26, -12),
-        "delta_r": (36, 14),
-        "VEC": (38, 34),
-        "k_rom_W_mK": (42, 54),
-        "T_m_rom": (44, 74),
-        "chi_bar": (12, 92),
-        "M_bar": (10, 112),
+        "P_W": (-32, 12),
+        "v_mm_s": (10, 6),
+        "h_mm": (-44, 10),
+        "l_mm": (14, -8),
+        "dS_mix": (22, 34),
+        "delta_chi": (28, 16),
+        "r_bar": (40, -10),
+        "k_rom_W_mK": (66, 4),
+        "delta_r": (68, 22),
+        "VEC": (76, 42),
+        "T_m_rom": (80, 62),
+        "chi_bar": (82, 82),
+        "M_bar": (84, 102),
     }
     for _, r in comp_df.iterrows():
         dx, dy = offsets.get(r["feature"], (6, 4))
@@ -121,6 +121,8 @@ def plot_fig14_shap_vs_ard(comp_df: pd.DataFrame, out_dir: Path) -> None:
         )
     lim = max(comp_df["shap_norm_importance"].max(), comp_df["gp_ard_norm_importance"].max()) * 1.15
     axes[1].plot([0, lim], [0, lim], "k--", linewidth=0.8)
+    axes[1].set_xlim(-0.02, lim * 1.02)
+    axes[1].set_ylim(-0.02, lim * 1.02)
     axes[1].set_xlabel("Normalized SHAP Importance")
     axes[1].set_ylabel(r"Normalized GP ARD Relevance ($1/\ell$)")
     axes[1].set_title(rf"(b) Rank Agreement ($\rho_s = {rho:.3f}$, $p = {pval:.3g}$)")

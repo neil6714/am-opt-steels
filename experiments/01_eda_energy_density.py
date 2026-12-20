@@ -203,10 +203,11 @@ def plot_fig02_ved_vs_rd(df_dens: pd.DataFrame, out_dir: Path) -> None:
     for ax in axes[:, 0]:
         ax.set_ylabel("Relative Density (%)")
     axes[0, 0].legend(loc="lower right", fontsize=7.5)
-    cbar = fig.colorbar(sc, ax=axes.ravel().tolist(), shrink=0.85, pad=0.02)
+    fig.subplots_adjust(left=0.07, right=0.87, bottom=0.10, top=0.88, hspace=0.36, wspace=0.14)
+    cbar_ax = fig.add_axes([0.895, 0.14, 0.018, 0.70])
+    cbar = fig.colorbar(sc, cax=cbar_ax)
     cbar.set_label(r"$\log_{10}(P / \mathrm{W})$")
-    fig.subplots_adjust(hspace=0.34, wspace=0.14, right=0.88)
-    fig.suptitle("Relative Density vs. Nominal VED Across Six LPBF Alloys (Barrionuevo et al., 2025)", y=0.98, fontsize=11.5, fontweight="bold")
+    fig.suptitle("Relative Density vs. Nominal VED Across Six LPBF Alloys (Barrionuevo et al., 2025)", y=0.96, fontsize=11.5, fontweight="bold")
     save_figure(fig, out_dir / "fig02_ved_vs_rd_scatter")
 
 

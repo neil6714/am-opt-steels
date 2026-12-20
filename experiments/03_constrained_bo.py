@@ -62,8 +62,15 @@ def plot_fig09_printability_maps(
         ]
         for c_i, (Z, cmap, cblbl, title, vlim) in enumerate(panels):
             ax = axes[r_i, c_i]
-            kw = {"vmin": vlim[0], "vmax": vlim[1]} if vlim else {}
-            im = ax.contourf(VV, PP, Z, levels=20, cmap=cmap, **kw)
+            if c_i == 0:
+                z_lo = float(np.floor(Z.min() * 2.0) / 2.0)
+                lvls = np.linspace(z_lo, 100.0, 20)
+                im = ax.contourf(VV, PP, np.clip(Z, z_lo, 100.0), levels=lvls, cmap=cmap, vmin=z_lo, vmax=100.0)
+            elif vlim:
+                lvls = np.linspace(vlim[0], vlim[1], 21)
+                im = ax.contourf(VV, PP, np.clip(Z, vlim[0], vlim[1]), levels=lvls, cmap=cmap, vmin=vlim[0], vmax=vlim[1])
+            else:
+                im = ax.contourf(VV, PP, Z, levels=20, cmap=cmap)
             ax.scatter(df_a["v_mm_s"], df_a["P_W"], c="white", s=9, alpha=0.65, edgecolors="black", linewidth=0.3)
             if c_i == 2:
                 try:
@@ -74,7 +81,10 @@ def plot_fig09_printability_maps(
             ax.set_xlabel("Scan Speed, $v$ (mm/s)")
             ax.set_ylabel("Laser Power, $P$ (W)")
             ax.set_title(title)
-            fig.colorbar(im, ax=ax, label=cblbl)
+            cb = fig.colorbar(im, ax=ax, label=cblbl)
+            if c_i == 0:
+                z_start = int(np.ceil(z_lo / 2.0) * 2)
+                cb.set_ticks(np.arange(z_start, 101, 2))
 
     fig.tight_layout()
     save_figure(fig, out_dir / "fig09_printability_maps_fe_alloys")
