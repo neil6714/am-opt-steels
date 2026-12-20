@@ -103,18 +103,25 @@ def fit_predict_split_conformal(
     else:
         q_hat = float(np.std(y_train)) * 1.96
 
-    full_model = make_est(seed)
-    full_model.fit(X_train, y_train)
-    y_pred = full_model.predict(X_test)
+    # Predict test set with the SAME proper-train model that calibrated q_hat
+    # so finite-sample split-conformal exchangeability holds strictly.
+    if len(X_train) >= 30:
+        y_pred = cal_model.predict(X_test)
+        out_model = cal_model
+    else:
+        out_model = make_est(seed)
+        out_model.fit(X_train, y_train)
+        y_pred = out_model.predict(X_test)
+    # Gaussian-equivalent std for unified NLPD comparison (approximation for constant-width conformal)
     sigma_eq = np.full_like(y_pred, max(q_hat / 1.959963984540054, 1e-4), dtype=float)
-    return y_pred, sigma_eq, full_model
+    return y_pred, sigma_eq, out_model
 
 
 def fit_single_task_gp(
     X_train: np.ndarray,
     y_train: np.ndarray,
     seed: int = 42,
-    max_train: int | None = 500,
+    max_train: int | None = None,
     n_restarts: int = 2,
     device: torch.device | None = None,
 ) -> tuple[SingleTaskGP, dict[str, Any]]:

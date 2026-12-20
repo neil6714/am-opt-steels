@@ -119,7 +119,8 @@ def ingest_barrionuevo(raw_path: Path) -> tuple[pd.DataFrame, list[dict[str, Any
     # Physical validity filter: strictly positive process parameters and RD in (0, 100]
     before = len(df)
     valid = (
-        df["P_W"].gt(0) & df["v_mm_s"].gt(0) & df["h_mm"].gt(0) & df["l_mm"].gt(0)
+        df["P_W"].gt(0) & df["v_mm_s"].gt(0) & df["h_mm"].gt(0)
+        & df["l_mm"].gt(0) & df["l_mm"].le(0.10)
         & df["RD_pct"].gt(0) & df["RD_pct"].le(100.0)
         & df[["P_W", "v_mm_s", "h_mm", "l_mm", "RD_pct"]].notna().all(axis=1)
     )
@@ -130,7 +131,7 @@ def ingest_barrionuevo(raw_path: Path) -> tuple[pd.DataFrame, list[dict[str, Any
         "rows_before": before,
         "rows_after": len(df),
         "rows_dropped": before - len(df),
-        "note": "Require P_W, v_mm_s, h_mm, l_mm > 0 and RD_pct in (0, 100]",
+        "note": "Require P_W, v_mm_s, h_mm > 0, l_mm in (0, 0.10] mm (standard LPBF <= 100 um), and RD_pct in (0, 100]",
     })
 
     # Derived physics columns (VED strictly for ablation baseline)
@@ -288,7 +289,8 @@ def ingest_dovgyy(raw_path: Path) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
     before = len(df)
     valid_proc = (
         df[["P_W", "v_mm_s", "h_mm", "l_mm"]].notna().all(axis=1)
-        & df["P_W"].gt(0) & df["v_mm_s"].gt(0) & df["h_mm"].gt(0) & df["l_mm"].gt(0)
+        & df["P_W"].gt(0) & df["v_mm_s"].gt(0) & df["h_mm"].gt(0)
+        & df["l_mm"].gt(0) & df["l_mm"].le(0.10)
     )
     df = df.loc[valid_proc].reset_index(drop=True)
     log.append({
@@ -297,7 +299,7 @@ def ingest_dovgyy(raw_path: Path) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
         "rows_before": before,
         "rows_after": len(df),
         "rows_dropped": before - len(df),
-        "note": "Require non-null, strictly positive (P_W, v_mm_s, h_mm, l_mm)",
+        "note": "Require non-null, strictly positive (P_W, v_mm_s, h_mm) and l_mm in (0, 0.10] mm",
     })
 
     # Require at least one valid empirical target

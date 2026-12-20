@@ -194,8 +194,9 @@ def plot_fig02_ved_vs_rd(df_dens: pd.DataFrame, out_dir: Path) -> None:
         )
         ax.axhline(99.0, color="#B22222", linestyle="--", linewidth=0.9, label="RD = 99.0%")
         ax.set_xscale("log")
-        ax.set_xlabel("VED (J/mm$^3$)")
-        ax.set_title(f"{alloy} ($n={len(g)}$, studies={g['study_id'].nunique()})")
+        if ax in axes[1, :]:
+            ax.set_xlabel("VED (J/mm$^3$)")
+        ax.set_title(f"{alloy} ($n={len(g)}$, studies={g['study_id'].nunique()})", pad=6)
         rho, _ = spearmanr(g["VED_J_mm3"], g["RD_pct"])
         ax.text(0.04, 0.06, rf"$\rho_s = {rho:.2f}$", transform=ax.transAxes,
                 fontsize=8, bbox=dict(boxstyle="round,pad=0.2", fc="white", alpha=0.85))
@@ -204,7 +205,8 @@ def plot_fig02_ved_vs_rd(df_dens: pd.DataFrame, out_dir: Path) -> None:
     axes[0, 0].legend(loc="lower right", fontsize=7.5)
     cbar = fig.colorbar(sc, ax=axes.ravel().tolist(), shrink=0.85, pad=0.02)
     cbar.set_label(r"$\log_{10}(P / \mathrm{W})$")
-    fig.suptitle("Relative Density vs. Nominal VED Across Six LPBF Alloys (Barrionuevo et al., 2025)", y=1.01, fontsize=11.5, fontweight="bold")
+    fig.subplots_adjust(hspace=0.34, wspace=0.14, right=0.88)
+    fig.suptitle("Relative Density vs. Nominal VED Across Six LPBF Alloys (Barrionuevo et al., 2025)", y=0.98, fontsize=11.5, fontweight="bold")
     save_figure(fig, out_dir / "fig02_ved_vs_rd_scatter")
 
 

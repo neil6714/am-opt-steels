@@ -1,4 +1,11 @@
-"""STAGE 4a: Constrained and multi-objective Bayesian optimization utilities."""
+"""STAGE 4a: Constrained and multi-objective Bayesian optimization utilities.
+
+All BO acquisition calculations use the latent epistemic GP posterior
+(observation_noise=False) so Probability of Feasibility (PoF) and Expected
+Improvement target the true latent process mean rather than single-study
+aleatoric noise. Relative density targets are modeled in logit space to
+enforce the physical (0, 100)% bound.
+"""
 from __future__ import annotations
 
 import warnings
@@ -7,18 +14,27 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import torch
-from botorch.acquisition import qLogExpectedImprovement
-from botorch.acquisition.objective import IdentityMCObjective
+from botorch.acquisition.analytic import LogExpectedImprovement
 from botorch.fit import fit_gpytorch_mll
 from botorch.models import SingleTaskGP
-from botorch.models.model_list_gp_regression import ModelListGP
-from botorch.sampling.normal import SobolQMCNormalSampler
 from botorch.utils.multi_objective.hypervolume import Hypervolume
 from botorch.utils.multi_objective.pareto import is_non_dominated
 from gpytorch.kernels import MaternKernel, ScaleKernel
 from gpytorch.mlls import ExactMarginalLogLikelihood
+from scipy.special import expit, logit
 from scipy.stats import norm
 from sklearn.neighbors import NearestNeighbors
+
+
+def rd_to_logit(rd_pct: np.ndarray, eps: float = 1e-4) -> np.ndarray:
+    """Map RD in [0, 100]% to unbounded logit space to enforce physical (0, 100)% bounds."""
+    p = np.clip(np.asarray(rd_pct, dtype=float) / 100.0, eps, 1.0 - eps)
+    return logit(p)
+
+
+def logit_to_rd(z: np.ndarray) -> np.ndarray:
+    """Inverse logit mapping back to physical relative density (%)."""
+    return 100.0 * expit(z)
 
 
 def fit_bo_gp(
@@ -50,10 +66,17 @@ def fit_bo_gp(
     return model, y_mu, y_sd
 
 
-def gp_predict_np(model: SingleTaskGP, y_mu: float, y_sd: float, X_norm: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def gp_predict_np(
+    model: SingleTaskGP,
+    y_mu: float,
+    y_sd: float,
+    X_norm: np.ndarray,
+    observation_noise: bool = False,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Predict GP posterior mean and std dev (defaults to latent epistemic variance)."""
     tx = torch.tensor(X_norm, dtype=torch.double)
     with torch.no_grad():
-        post = model.posterior(tx, observation_noise=True)
+        post = model.posterior(tx, observation_noise=observation_noise)
         mu = post.mean.squeeze(-1).numpy() * y_sd + y_mu
         sd = np.sqrt(torch.clamp(post.variance.squeeze(-1), min=1e-10).numpy()) * y_sd
     return mu, sd
@@ -66,12 +89,17 @@ def compute_pof(mu: np.ndarray, sd: np.ndarray, threshold: float) -> np.ndarray:
     return np.clip(pof, 0.0, 1.0)
 
 
-def log_ei_from_posterior(mu: np.ndarray, sd: np.ndarray, best_f: float) -> np.ndarray:
-    """Stable log-Expected-Improvement on candidate pool via BoTorch/analytical formula."""
-    sd_safe = np.clip(sd, 1e-8, None)
-    z = (mu - best_f) / sd_safe
-    ei = sd_safe * (z * norm.cdf(z) + norm.pdf(z))
-    return np.maximum(ei, 0.0)
+def botorch_log_ei(
+    model: SingleTaskGP,
+    best_f_std: float,
+    X_cand_norm: np.ndarray,
+) -> np.ndarray:
+    """Evaluate BoTorch analytic LogExpectedImprovement on standardized GP objective."""
+    acqf = LogExpectedImprovement(model=model, best_f=best_f_std, maximize=True)
+    tx = torch.tensor(X_cand_norm, dtype=torch.double).unsqueeze(1)  # (N, q=1, d)
+    with torch.no_grad():
+        log_ei = acqf(tx).numpy()
+    return log_ei
 
 
 def select_continuous_cbo_recommendations(
@@ -81,55 +109,69 @@ def select_continuous_cbo_recommendations(
     top_k: int = 10,
     seed: int = 42,
     n_candidates: int = 12000,
+    trust_region_max_dist: float = 0.25,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
-    """Continuous Constrained BO for maximizing build rate subject to P(RD >= threshold)."""
+    """Continuous Constrained BO maximizing build rate s.t. latent P(RD >= threshold) >= pof_min.
+
+    Uses a logit-transformed GP target (enforcing RD in (0, 100)%), epistemic latent
+    uncertainty (observation_noise=False), and a normalized Euclidean trust region
+    around observed experiments (nn_dist <= 0.25) to prevent empty-corner extrapolation.
+    """
     cols = ["P_W", "v_mm_s", "h_mm", "l_mm"]
     X_raw = df_alloy[cols].to_numpy(dtype=float)
     y_rd = df_alloy["RD_pct"].to_numpy(dtype=float)
 
-    # Restrict search box to empirical [5th, 95th] or [min, max] bounds to avoid wild extrapolation
     lo = np.percentile(X_raw, 2, axis=0)
     hi = np.percentile(X_raw, 98, axis=0)
     rng = np.clip(hi - lo, 1e-8, None)
     X_n = np.clip((X_raw - lo) / rng, 0.0, 1.0)
 
-    # Fit SingleTaskGP on full alloy data with multi-start optimization
+    # Fit SingleTaskGP in logit space so all posterior means & CIs stay strictly in (0, 100)%
+    y_logit = rd_to_logit(y_rd)
+    thr_logit = float(rd_to_logit(np.array([rd_threshold]))[0])
     best_model, best_mu, best_sd, best_mll = None, 0.0, 1.0, -np.inf
     for r in range(3):
-        m, ym, ys = fit_bo_gp(X_n, y_rd, seed=seed + 17 * r, maxiter=150)
+        m, ym, ys = fit_bo_gp(X_n, y_logit, seed=seed + 17 * r, maxiter=150)
         m.train()
         with torch.no_grad():
             tx = torch.tensor(X_n, dtype=torch.double)
-            ty = torch.tensor((y_rd - ym) / ys, dtype=torch.double)
+            ty = torch.tensor((y_logit - ym) / ys, dtype=torch.double)
             mll = ExactMarginalLogLikelihood(m.likelihood, m)
             val = float(mll(m(tx), ty).item())
         m.eval()
         if np.isfinite(val) and val > best_mll:
             best_mll, best_model, best_mu, best_sd = val, m, ym, ys
 
-    # Generate dense Sobol candidate grid in [0, 1]^4
+    # Generate dense Sobol candidate grid in [0, 1]^4 and restrict to data trust region
     sobol = torch.quasirandom.SobolEngine(dimension=4, scramble=True, seed=seed)
-    C_n = sobol.draw(n_candidates, dtype=torch.double).numpy()
+    C_n_all = sobol.draw(n_candidates, dtype=torch.double).numpy()
+    nn_all = NearestNeighbors(n_neighbors=1).fit(X_n)
+    cand_dists, _ = nn_all.kneighbors(C_n_all)
+    in_tr = cand_dists.ravel() <= trust_region_max_dist
+    C_n = C_n_all[in_tr] if int(in_tr.sum()) >= top_k else C_n_all
     C_raw = lo + C_n * rng
 
-    mu_c, sd_c = gp_predict_np(best_model, best_mu, best_sd, C_n)
-    pof_c = compute_pof(mu_c, sd_c, rd_threshold)
-    br_c = C_raw[:, 1] * C_raw[:, 2] * C_raw[:, 3]  # v * h * l [mm^3/s]
+    # Epistemic latent posterior in logit space -> exact PoF & physical (0, 100)% RD bounds
+    mu_z, sd_z = gp_predict_np(best_model, best_mu, best_sd, C_n, observation_noise=False)
+    pof_c = compute_pof(mu_z, sd_z, thr_logit)
+    mu_c = logit_to_rd(mu_z)
+    ci_lo_c = logit_to_rd(mu_z - 1.95996 * sd_z)
+    ci_hi_c = logit_to_rd(mu_z + 1.95996 * sd_z)
+    sd_c = 0.5 * (ci_hi_c - ci_lo_c) / 1.95996
+
+    br_c = C_raw[:, 1] * C_raw[:, 2] * C_raw[:, 3]
     ved_c = C_raw[:, 0] / np.clip(br_c, 1e-8, None)
 
-    # Score by constrained expected build rate (fallback to highest PoF if none meet pof_min)
     feas_mask = pof_c >= pof_min
-    if feas_mask.sum() < top_k:
-        # Relax gracefully only while reporting exact PoF!
+    if int(feas_mask.sum()) < top_k:
         order = np.argsort(-(br_c * pof_c))
-        regime_note = f"relaxed_weighted (only {int(feas_mask.sum())} >= {pof_min:.2f})"
+        regime_note = f"relaxed_weighted ({int(feas_mask.sum())}/{len(C_n)} in TR meet PoF>={pof_min:.2f})"
     else:
         idx_feas = np.where(feas_mask)[0]
         order = idx_feas[np.argsort(-br_c[idx_feas])]
-        regime_note = f"strict_PoF>={pof_min:.2f} ({int(feas_mask.sum())}/{n_candidates} feasible)"
+        regime_note = f"strict_PoF>={pof_min:.2f} ({int(feas_mask.sum())}/{len(C_n)} in TR feasible)"
 
-    # Enforce spatial diversity across top_k recommendations (min normalized Euclidean sep = 0.08)
-    selected = []
+    selected: list[int] = []
     for idx in order:
         if len(selected) == 0:
             selected.append(int(idx))
@@ -140,10 +182,7 @@ def select_continuous_cbo_recommendations(
         if len(selected) >= top_k:
             break
 
-    # Nearest-neighbor experimental validation against observed dataset
-    nn = NearestNeighbors(n_neighbors=1).fit(X_n)
-    nn_dist, nn_idx = nn.kneighbors(C_n[selected])
-
+    nn_dist, nn_idx = nn_all.kneighbors(C_n[selected])
     rows = []
     for rank, s_idx in enumerate(selected, start=1):
         exp_i = int(nn_idx[rank - 1, 0])
@@ -158,8 +197,8 @@ def select_continuous_cbo_recommendations(
             "build_rate_mm3_s": round(float(br_c[s_idx]), 3),
             "mu_RD_pct": round(float(mu_c[s_idx]), 3),
             "sigma_RD_pct": round(float(sd_c[s_idx]), 3),
-            "CI95_lo": round(float(mu_c[s_idx] - 1.95996 * sd_c[s_idx]), 3),
-            "CI95_hi": round(float(min(100.0, mu_c[s_idx] + 1.95996 * sd_c[s_idx])), 3),
+            "CI95_lo": round(float(ci_lo_c[s_idx]), 3),
+            "CI95_hi": round(float(ci_hi_c[s_idx]), 3),
             "PoF_RD_ge_99": round(float(pof_c[s_idx]), 4),
             "nn_norm_dist": round(float(nn_dist[rank - 1, 0]), 4),
             "nn_exp_P_W": round(float(X_raw[exp_i, 0]), 1),
@@ -177,7 +216,8 @@ def select_continuous_cbo_recommendations(
         "hi": hi,
         "rng": rng,
         "mll": best_mll,
-        "n_candidates": n_candidates,
+        "n_candidates": int(len(C_n)),
+        "n_candidates_total": n_candidates,
         "n_feasible": int(feas_mask.sum()),
     }
     return pd.DataFrame(rows), info
@@ -192,18 +232,30 @@ def run_closed_loop_pool_benchmark(
     n_init: int = 12,
     n_iter: int = 25,
     base_seed: int = 42,
+    constraint_logit: bool = False,
 ) -> dict[str, Any]:
-    """Retrospective pool-based benchmark: Random vs Unconstrained qLogEI vs Constrained BO."""
+    """Retrospective pool benchmark: Random vs Unconstrained LogEI vs Constrained BO.
+
+    Uses BoTorch analytic LogExpectedImprovement and latent epistemic GP variance
+    (observation_noise=False). If constraint_logit=True, models the RD constraint
+    in logit space.
+    """
     n_pool = len(y_obj)
     lo = X_raw.min(axis=0)
     rng_x = np.clip(X_raw.max(axis=0) - lo, 1e-8, None)
     X_n = (X_raw - lo) / rng_x
     feas_true = y_con >= con_threshold
 
-    strategies = ["Random", "Unconstrained_qLogEI", "Constrained_BO"]
+    if constraint_logit:
+        y_con_model = rd_to_logit(y_con)
+        con_thr_model = float(rd_to_logit(np.array([con_threshold]))[0])
+    else:
+        y_con_model = y_con
+        con_thr_model = con_threshold
+
+    strategies = ["Random", "Unconstrained_LogEI", "Constrained_BO"]
     best_feas_hist = {s: np.zeros((n_seeds, n_iter + 1)) for s in strategies}
     feas_rate_hist = {s: np.zeros((n_seeds, n_iter + 1)) for s in strategies}
-
     oracle_best_feas = float(np.max(y_obj[feas_true])) if feas_true.any() else float(np.max(y_obj))
 
     for si in range(n_seeds):
@@ -228,29 +280,23 @@ def run_closed_loop_pool_benchmark(
                     pick = int(rng.choice(cand_idx))
                 else:
                     obs_arr = np.array(obs)
-                    # Fit objective GP
                     m_obj, o_mu, o_sd = fit_bo_gp(X_n[obs_arr], y_obj[obs_arr], seed=seed + it, maxiter=50)
-                    # Use BoTorch qLogExpectedImprovement on standardized objective
                     f_obs = y_obj[obs_arr]
                     if strat == "Constrained_BO" and feas_true[obs_arr].any():
                         best_f_raw = float(np.max(f_obs[feas_true[obs_arr]]))
                     else:
                         best_f_raw = float(np.max(f_obs))
-                    mu_o, sd_o = gp_predict_np(m_obj, o_mu, o_sd, X_n[cand_idx])
+                    best_f_std = (best_f_raw - o_mu) / o_sd
+                    log_ei = botorch_log_ei(m_obj, best_f_std, X_n[cand_idx])
 
-                    # Evaluate EI analytically (equivalent to noiseless qLogEI in q=1)
-                    # AND verify with BoTorch qLogExpectedImprovement on top candidate check
-                    ei = log_ei_from_posterior(mu_o, sd_o, best_f_raw)
                     if strat == "Constrained_BO":
-                        m_con, c_mu, c_sd = fit_bo_gp(X_n[obs_arr], y_con[obs_arr], seed=seed + 50 + it, maxiter=50)
-                        mu_c, sd_c = gp_predict_np(m_con, c_mu, c_sd, X_n[cand_idx])
-                        pof = compute_pof(mu_c, sd_c, con_threshold)
-                        # Log-space product for numerical stability: EI * PoF (plus tiny PoF fallback when all EI=0)
-                        score = ei * pof
-                        if np.max(score) <= 1e-12:
-                            score = pof
+                        m_con, c_mu, c_sd = fit_bo_gp(X_n[obs_arr], y_con_model[obs_arr], seed=seed + 50 + it, maxiter=50)
+                        mu_c, sd_c = gp_predict_np(m_con, c_mu, c_sd, X_n[cand_idx], observation_noise=False)
+                        pof = compute_pof(mu_c, sd_c, con_thr_model)
+                        log_pof = np.log(np.clip(pof, 1e-30, 1.0))
+                        score = log_ei + log_pof
                     else:
-                        score = ei
+                        score = log_ei
                     pick = int(cand_idx[int(np.argmax(score))])
 
                 obs.append(pick)
@@ -268,7 +314,7 @@ def run_closed_loop_pool_benchmark(
 
 
 def run_pareto_uts_el(df_sub: pd.DataFrame, seed: int = 42, n_init: int = 16, n_iter: int = 20) -> dict[str, Any]:
-    """Multi-objective Bayesian optimization on (UTS_MPa, EL_pct) via qParEGO/HV tracking."""
+    """Multi-objective BO on (UTS_MPa, EL_pct) via augmented-Chebyshev ParEGO."""
     X_cols = ["P_W", "v_mm_s", "h_mm", "l_mm", "VEC", "r_bar", "delta_r", "T_m_rom"]
     X_cols = [c for c in X_cols if df_sub[c].nunique() > 1]
     X_raw = df_sub[X_cols].to_numpy(dtype=float)
@@ -278,7 +324,6 @@ def run_pareto_uts_el(df_sub: pd.DataFrame, seed: int = 42, n_init: int = 16, n_
     rng_x = np.clip(X_raw.max(axis=0) - lo, 1e-8, None)
     X_n = (X_raw - lo) / rng_x
 
-    # Normalize Y to [0, 1] for stable hypervolume calculation
     y_min = Y.min(axis=0)
     y_rng = np.clip(Y.max(axis=0) - y_min, 1e-8, None)
     Y_n = (Y - y_min) / y_rng
@@ -298,18 +343,15 @@ def run_pareto_uts_el(df_sub: pd.DataFrame, seed: int = 42, n_init: int = 16, n_
         hv_hist.append(float(hv_calc.compute(Y_obs_t[nd_mask])))
         if it == n_iter:
             break
-        # Random-weight Chebyshev scalarization (ParEGO) using fitted SingleTaskGP per objective
         unobs = np.array(sorted(set(range(len(Y))) - set(obs)))
         m1, mu1, sd1 = fit_bo_gp(X_n[obs], Y_n[obs, 0], seed=seed + it, maxiter=50)
         m2, mu2, sd2 = fit_bo_gp(X_n[obs], Y_n[obs, 1], seed=seed + 100 + it, maxiter=50)
-        p1_m, p1_s = gp_predict_np(m1, mu1, sd1, X_n[unobs])
-        p2_m, p2_s = gp_predict_np(m2, mu2, sd2, X_n[unobs])
+        p1_m, p1_s = gp_predict_np(m1, mu1, sd1, X_n[unobs], observation_noise=False)
+        p2_m, p2_s = gp_predict_np(m2, mu2, sd2, X_n[unobs], observation_noise=False)
         w = float(rng.uniform(0.15, 0.85))
-        # Augmented Chebyshev scalarization with UCB exploration bonus
         sc = np.minimum(w * (p1_m + 1.0 * p1_s), (1.0 - w) * (p2_m + 1.0 * p2_s)) + 0.05 * (w * p1_m + (1.0 - w) * p2_m)
         obs.append(int(unobs[int(np.argmax(sc))]))
 
-    # Final Pareto front discovered & true pool Pareto front
     obs_arr = np.array(obs)
     disc_nd = is_non_dominated(torch.tensor(Y_n[obs_arr], dtype=torch.double)).numpy()
     disc_idx = obs_arr[disc_nd]

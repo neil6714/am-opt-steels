@@ -12,4 +12,4 @@ tests/test_pipeline.py::test_seed_determinism PASSED                     [ 66%]
 tests/test_pipeline.py::test_pof_bounds_and_monotonicity PASSED          [ 83%]
 tests/test_pipeline.py::test_outputs_non_empty PASSED                    [100%]
 
-============================== 6 passed in 5.21s ===============================
+============================== 6 passed in 6.02s ===============================

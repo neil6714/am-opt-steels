@@ -16,6 +16,8 @@ import yaml
 from src.optimization import (
     compute_pof,
     gp_predict_np,
+    logit_to_rd,
+    rd_to_logit,
     run_closed_loop_pool_benchmark,
     run_pareto_uts_el,
     select_continuous_cbo_recommendations,
@@ -47,13 +49,16 @@ def plot_fig09_printability_maps(
             np.full(PP.size, h_med), np.full(PP.size, l_med),
         ])
         G_n = np.clip((G_raw - lo) / rng, 0.0, 1.0)
-        mu, sd = gp_predict_np(info["model"], info["y_mu"], info["y_sd"], G_n)
-        pof = compute_pof(mu, sd, rd_threshold)
+        mu_z, sd_z = gp_predict_np(info["model"], info["y_mu"], info["y_sd"], G_n, observation_noise=False)
+        thr_z = float(rd_to_logit(np.array([rd_threshold]))[0])
+        pof = compute_pof(mu_z, sd_z, thr_z)
+        mu = logit_to_rd(mu_z)
+        sd = 0.5 * (logit_to_rd(mu_z + 1.95996 * sd_z) - logit_to_rd(mu_z - 1.95996 * sd_z)) / 1.95996
 
         panels = [
             (mu.reshape(PP.shape), "viridis", r"$\mu_{\mathrm{RD}}$ (%)", f"{alloy}: Mean RD ($h={h_med:.3f}, l={l_med:.3f}$ mm)", None),
-            (sd.reshape(PP.shape), "magma", r"$\sigma_{\mathrm{RD}}$ (%)", f"{alloy}: Posterior Std. Dev.", None),
-            (pof.reshape(PP.shape), "RdYlGn", rf"$P(\mathrm{{RD}} \geq {rd_threshold:.1f}\%)$", f"{alloy}: Probability of Feasibility ($n={len(df_a)}$)", (0.0, 1.0)),
+            (sd.reshape(PP.shape), "magma", r"Epistemic $\sigma_{\mathrm{RD}}$ (%)", f"{alloy}: Epistemic Std. Dev.", None),
+            (pof.reshape(PP.shape), "RdYlGn", rf"$P(\mathrm{{RD}} \geq {rd_threshold:.1f}\%)$", f"{alloy}: Latent PoF ($n={len(df_a)}$)", (0.0, 1.0)),
         ]
         for c_i, (Z, cmap, cblbl, title, vlim) in enumerate(panels):
             ax = axes[r_i, c_i]
@@ -77,15 +82,15 @@ def plot_fig09_printability_maps(
 
 def plot_fig10_closed_loop(res_dens: dict, res_mech: dict, out_dir: Path) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(11.4, 7.2))
-    colors = {"Random": "#7F7F7F", "Unconstrained_qLogEI": "#D55E00", "Constrained_BO": "#0072B2"}
-    labels = {"Random": "Random Sampling", "Unconstrained_qLogEI": "Unconstrained qLogEI", "Constrained_BO": "Constrained BO (EI x PoF)"}
+    colors = {"Random": "#7F7F7F", "Unconstrained_LogEI": "#D55E00", "Constrained_BO": "#0072B2"}
+    labels = {"Random": "Random Sampling", "Unconstrained_LogEI": "Unconstrained LogEI", "Constrained_BO": "Constrained BO (EI x PoF)"}
 
     for row_i, (res, title_p, obj_lbl) in enumerate([
         (res_dens, f"316L Density Pool ($n={res_dens['n_pool']}$, feas={res_dens['true_feasible_pct']:.1f}%)", "Best Feasible Build Rate (mm$^3$/s)"),
         (res_mech, f"Dovgyy v1.1 Strength-Ductility ($n={res_mech['n_pool']}$, feas={res_mech['true_feasible_pct']:.1f}%)", "Best Feasible UTS (MPa)"),
     ]):
         iters = np.arange(res["best_feas_hist"]["Random"].shape[1])
-        for s in ["Random", "Unconstrained_qLogEI", "Constrained_BO"]:
+        for s in ["Random", "Unconstrained_LogEI", "Constrained_BO"]:
             bh = res["best_feas_hist"][s]
             fh = res["feas_rate_hist"][s] * 100.0
             for ax, arr in [(axes[row_i, 0], bh), (axes[row_i, 1], fh)]:
@@ -155,7 +160,7 @@ def main() -> None:
         recs, info = select_continuous_cbo_recommendations(df_a, rd_thr, pof_min, top_k, seed=seed)
         rec_dfs.append(recs)
         alloy_infos[alloy] = (df_a, info)
-        print(f"CBO [{alloy}]: n={len(df_a)}, feasible={info['n_feasible']}/{info['n_candidates']}, mll={info['mll']:.3f}", flush=True)
+        print(f"CBO [{alloy}]: n={len(df_a)}, feasible={info['n_feasible']}/{info['n_candidates']} (in TR), mll={info['mll']:.3f}", flush=True)
 
     t8 = pd.concat(rec_dfs, ignore_index=True)
     t8.to_csv(tab_dir / "table8_cbo_recommendations_fe_alloys.csv", index=False)
@@ -168,6 +173,7 @@ def main() -> None:
         y_obj=df_316["build_rate_mm3_s"].to_numpy(dtype=float),
         y_con=df_316["RD_pct"].to_numpy(dtype=float),
         con_threshold=rd_thr,
+        constraint_logit=True,
         n_seeds=int(opt_cfg["n_seeds_benchmark"]),
         n_init=int(opt_cfg["n_init"]),
         n_iter=int(opt_cfg["n_iterations"]),
@@ -190,7 +196,7 @@ def main() -> None:
 
     t9_rows = []
     for pname, res in [("316L_BuildRate_RD>=99%", res_dens), ("MultiAlloy_UTS_EL>=10%", res_mech)]:
-        for s in ["Random", "Unconstrained_qLogEI", "Constrained_BO"]:
+        for s in ["Random", "Unconstrained_LogEI", "Constrained_BO"]:
             bf_end = res["best_feas_hist"][s][:, -1]
             fr_end = res["feas_rate_hist"][s][:, -1] * 100.0
             t9_rows.append({

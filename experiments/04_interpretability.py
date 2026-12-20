@@ -96,9 +96,29 @@ def plot_fig14_shap_vs_ard(comp_df: pd.DataFrame, out_dir: Path) -> None:
     rho, pval = spearmanr(comp_df["shap_norm_importance"], comp_df["gp_ard_norm_importance"])
     axes[1].scatter(comp_df["shap_norm_importance"], comp_df["gp_ard_norm_importance"],
                     s=70, color="#009E73", edgecolor="black", linewidth=0.6)
+    offsets = {
+        "P_W": (-42, 8),
+        "v_mm_s": (-16, 14),
+        "h_mm": (-48, -4),
+        "l_mm": (10, -2),
+        "dS_mix": (14, 16),
+        "delta_chi": (18, 2),
+        "r_bar": (26, -12),
+        "delta_r": (36, 14),
+        "VEC": (38, 34),
+        "k_rom_W_mK": (42, 54),
+        "T_m_rom": (44, 74),
+        "chi_bar": (12, 92),
+        "M_bar": (10, 112),
+    }
     for _, r in comp_df.iterrows():
-        axes[1].annotate(r["feature"], (r["shap_norm_importance"], r["gp_ard_norm_importance"]),
-                         textcoords="offset points", xytext=(4, 3), fontsize=7.5)
+        dx, dy = offsets.get(r["feature"], (6, 4))
+        axes[1].annotate(
+            r["feature"],
+            (r["shap_norm_importance"], r["gp_ard_norm_importance"]),
+            textcoords="offset points", xytext=(dx, dy), fontsize=7.2,
+            arrowprops=dict(arrowstyle="-", color="#666666", lw=0.6, shrinkA=0, shrinkB=2),
+        )
     lim = max(comp_df["shap_norm_importance"].max(), comp_df["gp_ard_norm_importance"].max()) * 1.15
     axes[1].plot([0, lim], [0, lim], "k--", linewidth=0.8)
     axes[1].set_xlabel("Normalized SHAP Importance")
