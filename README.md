@@ -1,4 +1,4 @@
-# Uncertainty-Aware Process-Composition Optimization for Laser Powder Bed Fusion (LPBF) of Specialty Steels
+# Uncertainty-Aware Process-Composition Optimization for Laser Powder Bed Fusion (LPBF) of Advanced Alloys
 
 
 A reproducible Python/ML framework quantifying why scalar Volumetric Energy Density (VED) fails in LPBF, benchmarking full-fold probabilistic surrogates across 19 alloy chemistries, and applying logit-bounded Constrained Bayesian Optimization (CBO) inside a data trust region to maximize build rate and strength-ductility trade-offs from two SHA-256-verified public datasets.
